@@ -1,0 +1,7 @@
+bin/
+obj/
+.vs/
+private.pem
+*.db
+*.db-*
+*.user
