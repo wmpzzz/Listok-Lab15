@@ -1,0 +1,9 @@
+[
+  {
+    "Name": "Listok + сервер",
+    "Projects": [
+      { "Path": "..\\ActivationServer\\ActivationServer.csproj", "Action": "Start" },
+      { "Path": "Listok.csproj", "Action": "Start" }
+    ]
+  }
+]

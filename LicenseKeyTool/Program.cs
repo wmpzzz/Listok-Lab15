@@ -1,6 +1,13 @@
 using System.Security.Cryptography;
 using System.Text;
 
+if (args.Length != 1 || string.IsNullOrWhiteSpace(args[0]))
+{
+    Console.Error.WriteLine("В Visual Studio выберите профиль «Listok + сервер». LicenseKeyTool запускается автоматически при сборке.");
+    Environment.ExitCode = 1;
+    return;
+}
+
 string root = Path.GetFullPath(args[0]);
 string privateFile = Path.Combine(root, "ActivationServer", "private.pem");
 string publicFile = Path.Combine(root, "Licensing", "public.generated.pem");
