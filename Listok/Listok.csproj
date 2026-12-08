@@ -7,8 +7,8 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="../Licensing/License.cs" Link="License.cs"/>
-    <EmbeddedResource Include="public.pem" LogicalName="Listok.public.pem"/>
+    <EmbeddedResource Include="../Licensing/public.generated.pem" LogicalName="Listok.public.pem"/>
     <PackageReference Include="System.Management" Version="10.0.0"/>
   </ItemGroup>
+  <Import Project="../Licensing/Keys.targets" />
 </Project>
-

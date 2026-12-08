@@ -1,5 +1,5 @@
 <Solution>
   <Project Path="Listok.csproj" />
   <Project Path="../ActivationServer/ActivationServer.csproj" />
+  <Project Path="../LicenseKeyTool/LicenseKeyTool.csproj" />
 </Solution>
-

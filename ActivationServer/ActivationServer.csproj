@@ -8,6 +8,8 @@
     <Compile Include="../Licensing/License.cs" Link="License.cs"/>
     <PackageReference Include="Microsoft.Data.Sqlite.Core" Version="10.0.14"/>
     <PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" Version="2.1.13"/>
-    <None Update="private.pem" CopyToOutputDirectory="PreserveNewest"/>
+    <None Remove="private.pem"/>
+    <None Include="private.pem" CopyToOutputDirectory="PreserveNewest"/>
   </ItemGroup>
+  <Import Project="../Licensing/Keys.targets" />
 </Project>

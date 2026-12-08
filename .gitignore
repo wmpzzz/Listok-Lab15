@@ -5,3 +5,5 @@ private.pem
 *.db
 *.db-*
 *.user
+public.generated.pem
+*.pem.*.tmp

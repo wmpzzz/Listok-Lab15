@@ -1,0 +1,10 @@
+<Project>
+  <ItemGroup>
+    <ProjectReference Include="$(MSBuildThisFileDirectory)../LicenseKeyTool/LicenseKeyTool.csproj"
+                      ReferenceOutputAssembly="false" Private="false" OutputItemType="ListokKeyTool" />
+  </ItemGroup>
+  <Target Name="PrepareListokKeys" BeforeTargets="PrepareResources;GetCopyToOutputDirectoryItems"
+          DependsOnTargets="ResolveProjectReferences" Condition="'$(DesignTimeBuild)' != 'true'">
+    <Exec Command="dotnet &quot;@(ListokKeyTool)&quot; &quot;$(MSBuildThisFileDirectory)..&quot;" />
+  </Target>
+</Project>

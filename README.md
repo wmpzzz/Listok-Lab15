@@ -4,11 +4,9 @@
 
 ## Запуск
 
-Для сборки нужны Windows и .NET SDK 10. Для своего сервера создайте пару RSA-ключей из корня репозитория с помощью OpenSSL. Выполните эти команды один раз перед первой сборкой клиента.
+Для сборки нужны Windows и .NET SDK 10. При первой сборке создаётся пара ключей RSA. При следующих сборках проект использует сохранённый приватный ключ. В Visual Studio откройте Listok/Listok.slnx и запустите ActivationServer, затем Listok. Для запуска сервера из терминала выполните команду из корня репозитория.
 
 ```powershell
-openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:3072 -out ActivationServer/private.pem
-openssl pkey -in ActivationServer/private.pem -pubout -out Listok/public.pem
 dotnet run --project ActivationServer
 ```
 
