@@ -65,7 +65,6 @@ public partial class MainWindow
 
     private void UpdateEdition()
     {
-        FontBox.IsEnabled = professional;
         System.Windows.Input.CommandManager.InvalidateRequerySuggested();
         ActivationButton.Content = professional ? "Professional" : "Активировать Pro";
         ActivationButton.IsEnabled = !professional;

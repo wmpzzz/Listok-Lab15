@@ -1,8 +1,6 @@
 using System;
 using System.ComponentModel;
 using System.IO;
-using System.Linq;
-using System.Windows.Media;
 using System.Text;
 using System.Windows;
 using System.Windows.Controls;
@@ -21,7 +19,6 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
-        FontBox.ItemsSource = Fonts.SystemFontFamilies.OrderBy(font => font.Source).ToArray();
         SizeBox.ItemsSource = new[] { 8, 9, 10, 11, 12, 14, 16, 18, 20, 24, 28, 32, 36, 48, 72 };
         ready = true;
         Reset(new FlowDocument(), null);
@@ -52,7 +49,7 @@ public partial class MainWindow : Window
     {
         Title = (dirty ? "* " : "") + (Path.GetFileName(path) ?? "Новый документ") + " — Листок";
         State.Text = dirty ? "Есть изменения" : path == null ? "Новый документ" : "Сохранено";
-        Count.Text = professional ? $"Символов: {PlainText(Editor.Document).Length}" : "";
+        Count.Text = $"Символов: {PlainText(Editor.Document).Length}";
     }
 
     private void Changed(object sender, TextChangedEventArgs e)
@@ -76,7 +73,6 @@ public partial class MainWindow : Window
         Italic.IsChecked = Equals(selection.GetPropertyValue(TextElement.FontStyleProperty), FontStyles.Italic);
         Underline.IsChecked = selection.GetPropertyValue(Inline.TextDecorationsProperty) is TextDecorationCollection marks
             && System.Linq.Enumerable.Any(marks, mark => mark.Location == TextDecorationLocation.Underline);
-        FontBox.SelectedItem = selection.GetPropertyValue(TextElement.FontFamilyProperty) as FontFamily;
         SizeBox.SelectedItem = selection.GetPropertyValue(TextElement.FontSizeProperty) is double size
             ? (int)Math.Round(size * 0.75) : null;
         syncing = false;
@@ -89,25 +85,23 @@ public partial class MainWindow : Window
         Editor.Focus();
     }
 
-    private void ChangeFont(object sender, SelectionChangedEventArgs e)
-    {
-        if (!professional || !ready || syncing || FontBox.SelectedItem is not FontFamily font) return;
-        Editor.Selection.ApplyPropertyValue(TextElement.FontFamilyProperty, font);
-        Editor.Focus();
-    }
+    private static bool IsProFormattingCommand(ICommand command) =>
+        command == EditingCommands.ToggleBold || command == EditingCommands.ToggleItalic ||
+        command == EditingCommands.ToggleUnderline || command == EditingCommands.AlignLeft ||
+        command == EditingCommands.AlignCenter || command == EditingCommands.AlignRight;
 
-    private void CheckCenter(object sender, CanExecuteRoutedEventArgs e)
+    private void CheckProFormatting(object sender, CanExecuteRoutedEventArgs e)
     {
-        if (!professional && e.Command == EditingCommands.AlignCenter)
+        if (!professional && IsProFormattingCommand(e.Command))
         {
             e.CanExecute = false;
             e.Handled = true;
         }
     }
 
-    private void CheckCenterExecution(object sender, ExecutedRoutedEventArgs e)
+    private void CheckProFormattingExecution(object sender, ExecutedRoutedEventArgs e)
     {
-        if (!professional && e.Command == EditingCommands.AlignCenter) e.Handled = true;
+        if (!professional && IsProFormattingCommand(e.Command)) e.Handled = true;
     }
 
     private bool MayDiscard()

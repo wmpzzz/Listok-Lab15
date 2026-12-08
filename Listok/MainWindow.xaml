@@ -34,15 +34,14 @@
     <Button Content="Открыть" Command="Open" ToolTip="Открыть файл (Ctrl+O)"/>
     <Button Content="Сохранить" Command="Save" ToolTip="Сохранить (Ctrl+S)"/>
     <Separator/>
-    <ComboBox x:Name="FontBox" Width="140" DisplayMemberPath="Source" ToolTip="Шрифт (Pro)" SelectionChanged="ChangeFont"/>
     <ComboBox x:Name="SizeBox" Width="62" ToolTip="Размер шрифта в пунктах" SelectionChanged="ChangeSize"/>
-    <ToggleButton x:Name="Bold" Content="Ж" FontWeight="Bold" Command="EditingCommands.ToggleBold" CommandTarget="{Binding ElementName=Editor}" ToolTip="Полужирный (Ctrl+B)"/>
-    <ToggleButton x:Name="Italic" Content="К" FontStyle="Italic" Command="EditingCommands.ToggleItalic" CommandTarget="{Binding ElementName=Editor}" ToolTip="Курсив (Ctrl+I)"/>
-    <ToggleButton x:Name="Underline" Command="EditingCommands.ToggleUnderline" CommandTarget="{Binding ElementName=Editor}" ToolTip="Подчёркнутый (Ctrl+U)"><TextBlock TextDecorations="Underline">Ч</TextBlock></ToggleButton>
+    <ToggleButton x:Name="Bold" Content="Ж" FontWeight="Bold" Command="EditingCommands.ToggleBold" CommandTarget="{Binding ElementName=Editor}" ToolTip="Полужирный (Pro, Ctrl+B)"/>
+    <ToggleButton x:Name="Italic" Content="К" FontStyle="Italic" Command="EditingCommands.ToggleItalic" CommandTarget="{Binding ElementName=Editor}" ToolTip="Курсив (Pro, Ctrl+I)"/>
+    <ToggleButton x:Name="Underline" Command="EditingCommands.ToggleUnderline" CommandTarget="{Binding ElementName=Editor}" ToolTip="Подчёркнутый (Pro, Ctrl+U)"><TextBlock TextDecorations="Underline">Ч</TextBlock></ToggleButton>
     <Separator/>
-    <Button Content="Слева" Command="EditingCommands.AlignLeft" CommandTarget="{Binding ElementName=Editor}"/>
+    <Button Content="Слева" ToolTip="Слева (Pro, Ctrl+L)" Command="EditingCommands.AlignLeft" CommandTarget="{Binding ElementName=Editor}"/>
     <Button Content="По центру" ToolTip="По центру (Pro, Ctrl+E)" Command="EditingCommands.AlignCenter" CommandTarget="{Binding ElementName=Editor}"/>
-    <Button Content="Справа" Command="EditingCommands.AlignRight" CommandTarget="{Binding ElementName=Editor}"/>
+    <Button Content="Справа" ToolTip="Справа (Pro, Ctrl+R)" Command="EditingCommands.AlignRight" CommandTarget="{Binding ElementName=Editor}"/>
     <Separator/>
     <Button x:Name="ActivationButton" Content="Активировать Pro" Click="Activate"/>
    </ToolBar>
@@ -52,7 +51,7 @@
    <StatusBarItem><TextBlock x:Name="Count"/></StatusBarItem>
   </StatusBar>
   <Border Margin="18,14" Background="White" BorderBrush="#CBD6CF" BorderThickness="1">
-   <RichTextBox CommandManager.PreviewCanExecute="CheckCenter" CommandManager.PreviewExecuted="CheckCenterExecution" x:Name="Editor" BorderThickness="0" Padding="28,20" FontFamily="Segoe UI" FontSize="16" VerticalScrollBarVisibility="Auto" AcceptsTab="True" TextChanged="Changed" SelectionChanged="SelectionMoved"/>
+   <RichTextBox CommandManager.PreviewCanExecute="CheckProFormatting" CommandManager.PreviewExecuted="CheckProFormattingExecution" x:Name="Editor" BorderThickness="0" Padding="28,20" FontFamily="Segoe UI" FontSize="16" VerticalScrollBarVisibility="Auto" AcceptsTab="True" TextChanged="Changed" SelectionChanged="SelectionMoved"/>
   </Border>
  </DockPanel>
 </Window>
